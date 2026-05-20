@@ -192,7 +192,7 @@ public class Main {
 		}
 		
 		JSONArray infos = game.mapinfo(), events;
-		int mapCount = infos.length();
+		int mapCount = infos.length()-1;
 		int _mapsLoaded = 0;
 		JSONObject map;
 		File mapEventFolder;
