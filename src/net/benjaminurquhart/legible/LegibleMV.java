@@ -240,18 +240,24 @@ public class LegibleMV {
 	}
 	
 	public JSONArray readJSONArray(String file) throws Exception {
-		return new JSONArray(Files.readString(Path.of(baseFolder.getAbsolutePath(), "www", "data", file + ".json")));
+		return new JSONArray(Files.readString(Path.of(baseFolder.getAbsolutePath(), "data", file + ".json")));
 	}
 	
 	public JSONObject readJSONObject(String file) throws Exception {
-		return new JSONObject(Files.readString(Path.of(baseFolder.getAbsolutePath(), "www", "data", file + ".json")));
+		return new JSONObject(Files.readString(Path.of(baseFolder.getAbsolutePath(), "data", file + ".json")));
 	}
 	
 	public String getVariableFormatted(int index) {
+		if (index >= variables.length) {
+			return "<invalid variable - #" + index + ">";
+		}
 		return String.format("#%04d %s", index, variables[index]);
 	}
 	
 	public String getSwitchFormatted(int index) {
+		if (index >= switches.length) {
+			return "<invalid switch - #" + index + ">";
+		}
 		return String.format("#%04d %s", index, switches[index]);
 	}
 	
@@ -512,7 +518,12 @@ public class LegibleMV {
 			}
 			else if(mapID > 0) {
 				JSONArray events = getMap(mapID).getJSONArray("events");
-				out.append(events.getJSONObject(target).getString("name"));
+				try {
+					out.append(events.getJSONObject(target).getString("name"));
+				}
+				catch (Exception e) {
+					out.append("<target number: " + target + ">");
+				}
 			}
 			else {
 				out.append(String.format("NOCTX_EV%03d", target));
